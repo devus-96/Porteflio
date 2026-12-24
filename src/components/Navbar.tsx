@@ -1,24 +1,44 @@
 import React from 'react';
+import { Link, useLocation } from 'react-router';
 import avatar from '../assets/page/avatar.svg';
 
+// `match` : préfixe d'URL qui rend le lien actif (absent pour les ancres)
+const NAV_LINKS = [
+  { label: 'Homepage', to: '/', match: (path: string) => path === '/' },
+  { label: 'Projects', to: '/projets', match: (path: string) => path.startsWith('/projets') },
+  { label: 'About', to: '/#about' },
+  { label: 'Workshop', to: '/#workshop' },
+];
+
 const Navbar: React.FC = () => {
+  const { pathname } = useLocation();
+
   return (
     <nav className="w-full flex items-center justify-between px-6 py-6 max-w-7xl mx-auto">
       {/* Avatar */}
-      <div className="flex-shrink-0">
+      <Link to="/" className="flex-shrink-0" aria-label="Accueil">
         <img 
           src={avatar}
           alt="Avatar" 
           className="w-12 h-12 rounded-full border border-[var(--border-color)] object-cover"
         />
-      </div>
+      </Link>
 
       {/* Liens de navigation (cachés sur mobile) */}
       <div className="hidden md:flex space-x-8 text-sm text-[var(--text-muted)]">
-        <a href="#" className="hover:text-[var(--text-primary)] transition-colors">Homepage</a>
-        <a href="#" className="hover:text-[var(--text-primary)] transition-colors">Projects</a>
-        <a href="#" className="hover:text-[var(--text-primary)] transition-colors">About</a>
-        <a href="#" className="hover:text-[var(--text-primary)] transition-colors">Workshop</a>
+        {NAV_LINKS.map(({ label, to, match }) => {
+          const isActive = match?.(pathname) ?? false;
+          return (
+            <Link
+              key={label}
+              to={to}
+              aria-current={isActive ? 'page' : undefined}
+              className={`transition-colors hover:text-[var(--text-primary)] ${isActive ? 'text-[var(--text-primary)]' : ''}`}
+            >
+              {label}
+            </Link>
+          );
+        })}
       </div>
 
       {/* Actions à droite */}

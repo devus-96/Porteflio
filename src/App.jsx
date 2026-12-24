@@ -1,42 +1,28 @@
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import ProjectSection from './components/ProjectSection';
-import ProcessSection from './components/ProcessSection';
-import AboutSection from './components/AboutSection';
-import Footer from './components/Footer';
-import {InteractiveGrid} from './components/interactive-grid';
-import SkillsSection from './components/SkillsSection';
+import { Navigate, Route, Routes, useParams } from 'react-router';
+import HomePage from './pages/HomePage';
+import ProjectsPage from './pages/ProjectsPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import ScrollManager from './components/ScrollManager';
 import './index.css';
+
+/** Anciennes URL /projects/:slug -> /projets/:slug (liens déjà partagés). */
+function LegacyProjectRedirect() {
+  const { slug } = useParams();
+  return <Navigate to={`/projets/${slug ?? ''}`} replace />;
+}
 
 function App() {
   return (
-    <div className="flex flex-col">
-      <InteractiveGrid className="page-section bg-[#111111]">
-        <Navbar />
-        <Hero />
-      </InteractiveGrid>
-
-      <main className="flex-grow">
-        <section
-          aria-label="Introduction"
-          className="page-section flex items-center px-6 py-12"
-        >
-          <div className="w-full max-w-7xl mx-auto">
-            <p className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#c8c8c8] leading-[1.05]">
-              I combine years of expertise in web design and mobile and web development
-              to transform your ideas into user experiences.
-            </p>
-          </div>
-        </section>
-        <ProjectSection />
-        <SkillsSection />
-        <ProcessSection />
-        <InteractiveGrid className="page-section bg-[#111111]">
-          <AboutSection />
-          <Footer />
-        </InteractiveGrid>
-      </main>
-    </div>
+    <>
+      <ScrollManager />
+      <Routes>
+        <Route index element={<HomePage />} />
+        <Route path="projets" element={<ProjectsPage />} />
+        <Route path="projets/:slug" element={<ProjectDetailPage />} />
+        <Route path="projects/:slug" element={<LegacyProjectRedirect />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 }
 
