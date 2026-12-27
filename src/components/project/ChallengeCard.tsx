@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Challenge } from '../../data/projects';
+import type { Challenge } from '../../projects';
 
 export interface ChallengeCardLabels {
   problem: string;

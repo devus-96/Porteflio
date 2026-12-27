@@ -1,21 +1,24 @@
 import React from 'react';
+import LocalGreeting from './LocalGreeting';
 import ProjectShowcase from './ProjectShowcase';
 
 
 const Hero: React.FC = () => {
   return (
     <div className="w-full">
-      <div className="w-full max-w-7xl mx-auto px-6 pt-8 pb-12 flex flex-col justify-center min-h-[calc(100vh-96px)] min-h-[calc(100dvh-96px)]">
+      <div className="w-full max-w-7xl mx-auto px-8 pt-8 pb-12 flex flex-col  min-h-[calc(100vh-96px)] min-h-[calc(100dvh-96px)]">
 
         {/* Texte à gauche, carré de projets à droite, centré verticalement sur le bloc de texte */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-10 xl:gap-16 w-full">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-10 xl:gap-16 w-full rounded-2xl p-8 lg:p-12 xl:p-16">
 
           {/* Colonne de gauche : Texte et Boutons */}
           <div className="w-full lg:flex-1 min-w-0">
-            <h1 className="text-3xl md:text-4xl xl:text-5xl font-bold tracking-tight leading-[1.1] mb-8 text-border">
-              I design and develop mobile<br />
-              and web applications for<br />
-              <span className="">startups and companies.</span>
+            <LocalGreeting />
+            <h1 className="text-3xl md:text-4xl xl:text-5xl font-bold tracking-tight leading-[1.1] mb-8">
+              <span className="text-border">Hi, I'm Marc</span><br />
+              <span className="text-[var(--text-muted)]"> I design and develop mobile<br />
+              and web applications for<br /></span>
+              <span className="text-[var(--text-muted)]">startups and companies.</span>
             </h1>
 
             <p className="text-[var(--text-muted)] text-sm md:text-base leading-relaxed max-w-2xl mb-12">
@@ -49,11 +52,6 @@ const Hero: React.FC = () => {
                 <span className="text-[var(--accent-red)] text-sm font-bold">Download my CV</span>
               </a>
             </div>
-          </div>
-
-          {/* Colonne de droite : largeur fixe, alignée sur le bord droit du conteneur */}
-          <div className="w-full max-w-sm lg:w-[300px] xl:w-[380px] lg:max-w-none shrink-0">
-            <ProjectShowcase />
           </div>
         </div>
       </div>

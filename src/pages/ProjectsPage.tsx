@@ -12,7 +12,7 @@ import {
   TYPE_ORDER,
   isProjectType,
   type ProjectType,
-} from '../data/projects';
+} from '../projects';
 
 /** Texte d'accompagnement affiché à gauche des filtres, selon le filtre actif. */
 const FILTER_DESCRIPTIONS: Record<ProjectType | 'tous', string> = {

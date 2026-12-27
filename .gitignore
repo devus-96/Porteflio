@@ -11,6 +11,13 @@ node_modules
 dist
 dist-ssr
 *.local
+src/assets/cana
+src/assets/lafina
+src/assets/profip
+src/assets/symphoni
+src/assets/page/home
+src/assets/page/Frame 14446 (1).png
+document
 
 # Editor directories and files
 .vscode/*

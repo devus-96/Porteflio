@@ -8,8 +8,8 @@ import { InteractiveGrid } from '../components/interactive-grid';
 import SkillsSection from '../components/SkillsSection';
 
 const HomePage = () => (
-  <div className="flex flex-col">
-    <InteractiveGrid className="page-section bg-[#111111]">
+  <div className="flex flex-col max-w-7xl mx-auto min-h-screen">
+    <InteractiveGrid className="h-[800px] bg-[#111111]">
       <Navbar />
       <Hero />
     </InteractiveGrid>

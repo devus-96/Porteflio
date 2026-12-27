@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes, useParams } from 'react-router';
 import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
-import ProjectDetailPage from './pages/ProjectDetailPage';
+import ProjectPage from './pages/ProjectPage';
 import ScrollManager from './components/ScrollManager';
 import './index.css';
 
@@ -18,7 +18,7 @@ function App() {
       <Routes>
         <Route index element={<HomePage />} />
         <Route path="projets" element={<ProjectsPage />} />
-        <Route path="projets/:slug" element={<ProjectDetailPage />} />
+        <Route path="projets/:slug" element={<ProjectPage />} />
         <Route path="projects/:slug" element={<LegacyProjectRedirect />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

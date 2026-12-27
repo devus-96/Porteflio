@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { projectPath, type Project } from '../data/projects';
+import { projectPath, type Project } from '../projects';
 import { StackBadges, StatusBadge } from './ProjectMeta';
 
 interface ProjectInfoProps {
@@ -20,7 +20,7 @@ const ProjectInfo: React.FC<ProjectInfoProps> = ({ projects, activeIndex }) => (
       {/* Numéro : bande verticale qui glisse de 01 à 02, puis 03 */}
       <div
         aria-hidden="true"
-        className="h-[5rem] overflow-hidden text-[5rem] font-extrabold leading-none tabular-nums text-[var(--text-primary)] opacity-20 lg:h-[24cqh] lg:text-[24cqh]"
+        className="h-[3.5rem] overflow-hidden text-[3.5rem] font-extrabold leading-none tabular-nums text-[var(--text-primary)] opacity-20 lg:h-[24cqh] lg:text-[24cqh]"
       >
         <div
           className={`transition-transform ${MOTION}`}
@@ -44,7 +44,7 @@ const ProjectInfo: React.FC<ProjectInfoProps> = ({ projects, activeIndex }) => (
                 <a
                   href={`#project-${project.slug}`}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`relative flex items-center text-sm leading-[1.5] transition-all lg:text-[max(0.875rem,2.4cqh)] ${MOTION} ${
+                  className={`relative flex items-center text-xs leading-[1.5] transition-all lg:text-[max(0.875rem,2.4cqh)] ${MOTION} ${
                     isActive
                       ? 'font-bold text-[var(--text-primary)]'
                       : 'text-[var(--text-muted)] opacity-60 hover:opacity-100'
@@ -78,10 +78,10 @@ const ProjectInfo: React.FC<ProjectInfoProps> = ({ projects, activeIndex }) => (
               isActive ? 'visible translate-y-0 opacity-100' : `invisible opacity-0 ${offset}`
             }`}
           >
-            <h3 className="text-4xl font-semibold leading-none tracking-tighter text-[#c8c8c8] lg:text-[max(2.5rem,10cqh)]">
+            <h3 className="text-3xl font-semibold leading-none tracking-tighter text-[#c8c8c8] lg:text-[max(2.5rem,10cqh)]">
               <Link to={projectPath(project)}>{project.title}</Link>
             </h3>
-            <p className="mt-4 text-sm leading-snug tracking-tight text-[var(--text-muted)] lg:mt-[3cqh] lg:text-[max(0.9rem,2.6cqh)]">
+            <p className="mt-3 text-xs leading-snug tracking-tight text-[var(--text-muted)] lg:mt-[2.5cqh] lg:text-[max(0.9rem,2.6cqh)]">
               {project.tagline}
             </p>
            

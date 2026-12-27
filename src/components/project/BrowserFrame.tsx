@@ -32,7 +32,7 @@ const BrowserFrame: React.FC<BrowserFrameProps> = ({
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/70" />
       </span>
       {url && (
-        <span className="min-w-0 flex-1 truncate rounded-full bg-[var(--bg-primary)] px-3 py-1 text-center text-[11px] text-[var(--text-muted)]">
+        <span className="min-w-0 flex-1 truncate rounded-full bg-[var(--bg-primary)] px-3 py-1 text-center text-xs text-[var(--text-muted)]">
           {url}
         </span>
       )}

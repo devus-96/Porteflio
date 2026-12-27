@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { FEATURED_PROJECTS } from '../data/projects';
+import { FEATURED_PROJECTS } from '../projects';
 import ProjectSection from './ProjectSection';
 import { ArrowIcon, FOCUS_RING } from './ProjectMeta';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import Navbar from './Navbar';
 import { InteractiveGrid } from './interactive-grid';
-import type { Project } from '../data/projects';
+import type { Project } from '../projects';
 
 interface ProjectHeroProps {
   project: Project;

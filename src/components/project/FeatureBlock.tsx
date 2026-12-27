@@ -1,5 +1,5 @@
 import React, { useId, useRef, useState } from 'react';
-import type { FeatureBlock as FeatureBlockData, Shot } from '../../data/projects';
+import type { FeatureBlock as FeatureBlockData, Shot } from '../../projects';
 import { FOCUS_RING, StackBadges } from '../ProjectMeta';
 import BrowserFrame from './BrowserFrame';
 
@@ -35,8 +35,37 @@ interface FeatureBlockProps {
   labels?: Partial<FeatureBlockLabels>;
 }
 
-/** Anneau de focus tracé à l'intérieur : la zone de défilement le couperait sinon. */
+/** Anneau de focus tracé à l'intérieur : le cadre arrondi le couperait sinon. */
 const FOCUS_RING_INSET = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white';
+
+/**
+ * Capture recadrée sur l'essentiel (format 16/10, cadrage réglé par `shot.focus`).
+ * Le clic ouvre la visionneuse, qui montre l'image entière avec défilement.
+ */
+export const CroppedShot: React.FC<{
+  shot: Shot;
+  onOpen: (shot: Shot) => void;
+  enlargeLabel: string;
+  className?: string;
+}> = ({ shot, onOpen, enlargeLabel, className = '' }) => (
+  <button
+    type="button"
+    onClick={() => onOpen(shot)}
+    className={`group block aspect-[16/10] w-full cursor-zoom-in overflow-hidden bg-[var(--bg-surface)] ${FOCUS_RING_INSET} ${className}`}
+  >
+    <img
+      src={shot.src}
+      alt={shot.alt}
+      width={shot.width}
+      height={shot.height}
+      loading="lazy"
+      decoding="async"
+      style={{ objectPosition: shot.focus ?? '50% 0%' }}
+      className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+    />
+    <span className="sr-only"> ({enlargeLabel})</span>
+  </button>
+);
 
 const FeatureBlock: React.FC<FeatureBlockProps> = ({ feature, index, host, onOpenShot, labels }) => {
   const l = { ...DEFAULT_LABELS, ...labels };
@@ -70,7 +99,7 @@ const FeatureBlock: React.FC<FeatureBlockProps> = ({ feature, index, host, onOpe
 
   const figure = (
     <figure>
-      <p className="mb-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[var(--text-muted)]">
+      <p className="mb-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[var(--project-label)]">
         <span
           aria-hidden="true"
           className={`h-1.5 w-1.5 rounded-full ${view === 'admin' ? 'bg-[#e5e5e5]' : 'bg-[var(--accent-green)]'}`}
@@ -78,28 +107,16 @@ const FeatureBlock: React.FC<FeatureBlockProps> = ({ feature, index, host, onOpe
         {view === 'admin' ? l.adminTag : l.visitorTag}
       </p>
 
-      {/* key : on repart en haut de la capture à chaque changement de vue */}
-      <BrowserFrame key={shot.src} url={host ? `${host}${shot.path ?? ''}` : shot.path}>
-        <button
-          type="button"
-          onClick={() => onOpenShot(shot)}
-          className={`block w-full cursor-zoom-in ${FOCUS_RING_INSET}`}
-        >
-          <img
-            src={shot.src}
-            alt={shot.alt}
-            width={shot.width}
-            height={shot.height}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full"
-          />
-          <span className="sr-only"> ({l.enlarge})</span>
-        </button>
+      <BrowserFrame
+        key={shot.src}
+        url={host ? `${host}${shot.path ?? ''}` : shot.path}
+        viewportClassName="overflow-hidden"
+      >
+        <CroppedShot shot={shot} onOpen={onOpenShot} enlargeLabel={l.enlarge} />
       </BrowserFrame>
 
-      <figcaption className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-        {shot.title && <span className="font-bold text-[#c8c8c8]">{shot.title}. </span>}
+      <figcaption className="mt-3 text-sm leading-relaxed text-[var(--project-body)]">
+        {shot.title && <span className="font-bold text-[var(--project-heading)]">{shot.title}. </span>}
         {shot.caption}
       </figcaption>
     </figure>
@@ -108,19 +125,19 @@ const FeatureBlock: React.FC<FeatureBlockProps> = ({ feature, index, host, onOpe
   return (
     <article
       aria-labelledby={titleId}
-      className={`grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:gap-16 ${
-        reversed ? 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'
+      className={`grid grid-cols-[minmax(0,1fr)] items-start gap-8 md:gap-12 lg:gap-16 ${
+        reversed ? 'md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : 'md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'
       }`}
     >
       {/* Texte : toujours en premier dans le DOM (mobile : texte puis image) */}
-      <div className={`lg:sticky lg:top-24 ${reversed ? 'lg:order-2' : ''}`}>
-        <span aria-hidden="true" className="text-sm font-bold tabular-nums text-[var(--text-muted)]">
+      <div className={`md:sticky md:top-24 ${reversed ? 'md:order-2' : ''}`}>
+        <span aria-hidden="true" className="text-sm font-bold tabular-nums text-[var(--project-label)]">
           {number}
         </span>
-        <h3 id={titleId} className="mt-3 text-2xl font-extrabold tracking-tight text-[#c8c8c8] sm:text-3xl">
+        <h3 id={titleId} className="mt-3 text-2xl font-extrabold tracking-tight text-[var(--project-heading)] sm:text-3xl">
           {feature.title}
         </h3>
-        <p className="mt-4 max-w-prose text-base leading-relaxed text-[var(--text-muted)]">{feature.summary}</p>
+        <p className="mt-4 max-w-prose text-base leading-relaxed text-[var(--project-body)]">{feature.summary}</p>
 
         {feature.tech && feature.tech.length > 0 && (
           <div className="mt-5">
@@ -129,11 +146,11 @@ const FeatureBlock: React.FC<FeatureBlockProps> = ({ feature, index, host, onOpe
         )}
 
         {hasAdmin && (
-          // Mobile : onglets soulignés pleine largeur. À partir de sm : sélecteur en pilule.
+          // Petit sélecteur en pilule, Visiteur / Admin
           <div
             role="tablist"
             aria-label={`${l.tablist} : ${feature.title}`}
-            className="mt-8 grid grid-cols-2 border-b border-[var(--border-color)] sm:inline-grid sm:gap-1 sm:rounded-full sm:border sm:p-1"
+            className="mt-8 inline-grid grid-cols-2 gap-1 rounded-full border border-[var(--project-border)] p-1"
           >
             {views.map(({ key, label }) => {
               const selected = view === key;
@@ -151,10 +168,10 @@ const FeatureBlock: React.FC<FeatureBlockProps> = ({ feature, index, host, onOpe
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setView(key)}
                   onKeyDown={onTabKeyDown}
-                  className={`-mb-px border-b-2 py-3 text-sm font-bold transition-colors motion-reduce:transition-none sm:mb-0 sm:rounded-full sm:border-b-0 sm:px-5 sm:py-1.5 ${FOCUS_RING} ${
+                  className={`rounded-full px-5 py-2 text-sm font-bold transition-colors motion-reduce:transition-none ${FOCUS_RING} ${
                     selected
-                      ? 'border-white text-white sm:bg-[var(--btn-light)] sm:text-[#111]'
-                      : 'border-transparent text-[var(--text-muted)] hover:text-white'
+                      ? 'bg-[var(--btn-light)] text-[#111]'
+                      : 'text-[var(--project-body)] hover:text-[var(--project-heading)]'
                   }`}
                 >
                   {label}
@@ -165,7 +182,7 @@ const FeatureBlock: React.FC<FeatureBlockProps> = ({ feature, index, host, onOpe
         )}
       </div>
 
-      <div className={reversed ? 'lg:order-1' : ''}>
+      <div className={reversed ? 'md:order-1' : ''}>
         {hasAdmin ? (
           <div role="tabpanel" id={panelId} aria-labelledby={tabId(view)}>
             {figure}

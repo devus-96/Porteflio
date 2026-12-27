@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { TYPE_SHORT_LABELS, projectPath, type Project } from '../data/projects';
+import { TYPE_SHORT_LABELS, projectPath, type Project } from '../projects';
 import {
   ArrowIcon,
   FOCUS_RING,

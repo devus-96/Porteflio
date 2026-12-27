@@ -1,7 +1,7 @@
 import React from 'react';
-import type { Project, ProjectLinks as Links, ProjectStatus } from '../data/projects';
+import type { Project, ProjectLinks as Links, ProjectStatus } from '../projects';
 
-/* Petits éléments partagés par ProjectCard et ProjectDetailPage. */
+/* Petits éléments partagés par ProjectCard et les pages de détail. */
 
 /** Anneau de focus commun, visible uniquement au clavier. */
 export const FOCUS_RING =
@@ -16,7 +16,7 @@ const STATUS_STYLES: Record<ProjectStatus, string> = {
   'Projet client': 'border-sky-400/30 bg-sky-950/80 text-sky-300',
   'Projet académique': 'border-violet-400/30 bg-violet-950/80 text-violet-300',
   Prototype: 'border-amber-400/30 bg-amber-950/80 text-amber-300',
-  'En cours': 'border-orange-400/30 bg-orange-950/80 text-orange-300',
+  'En cours de développement': 'border-orange-400/30 bg-orange-950/80 text-orange-300',
 };
 
 export const StatusBadge: React.FC<{ status: ProjectStatus; className?: string }> = ({

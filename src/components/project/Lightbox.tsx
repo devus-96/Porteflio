@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import type { Shot } from '../../data/projects';
+import type { Shot } from '../../projects';
 import { ArrowIcon, FOCUS_RING } from '../ProjectMeta';
 
 export interface LightboxLabels {

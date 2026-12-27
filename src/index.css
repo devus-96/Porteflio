@@ -11,6 +11,7 @@
   /* Text Colors */
   --text-primary: #ffffff;
   --text-muted: #888888;
+  --text-secondary: #bababa;
   --text-outline: #ffffff;
 
   /* Accents & Buttons */
@@ -23,6 +24,19 @@
 
   /* Borders */
   --border-color: #333333;
+
+  /* Page de détail de projet : contrastes vérifiés sur #111111 et #1a1a1a */
+  --project-heading: #f4f4f5; /* titres          17,2:1 */
+  --project-body: #b4b4bb;    /* paragraphes      9,2:1 */
+  --project-label: #94949d;   /* libellés         6,3:1 */
+  --project-border: #3f3f46;  /* badges et cartes       */
+}
+
+/* Sur la page de détail, les composants partagés (badges, navigation, pied de page)
+   reprennent ce's couleurs sans changer les autres pages. */
+.project-page {
+  --text-muted: var(--project-label);
+  --border-color: var(--project-border);
 }
 
 html {
@@ -37,8 +51,8 @@ html::-webkit-scrollbar {
 
 /* React sections (Tailwind): grow beyond the viewport when their content needs it. */
 .page-section {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 800px;
+  height: auto;
   scroll-snap-align: start;
   scroll-margin-top: 0;
 }

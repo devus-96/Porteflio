@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ProjectInfo from './ProjectInfo';
 import ProjectItem from './ProjectItem';
-import type { Project } from '../data/projects';
+import type { Project } from '../projects';
 
 // Réglages de la sensibilité
 const LOCK_MS = 900; // délai minimal entre deux projets
@@ -165,12 +165,13 @@ const ProjectSection: React.FC<ProjectSectionProps> = ({ projects, title, id }) 
         ))}
 
         <div ref={stickyRef} className="sticky top-0 flex h-svh items-center overflow-hidden">
-          {/* Grand écran : hauteur plafonnée à 580px. L'image est dimensionnée par sa largeur
-              (object-cover) : l'ordinateur garde sa taille, seule la marge vide est rognée. */}
-          <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-6 px-5 sm:px-8 lg:grid lg:h-[clamp(440px,calc(100svh-14rem),680px)] lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-0 xl:px-0">
+          {/* Grand écran : la hauteur de la ligne vient du ratio commun des maquettes (1956/995),
+              la colonne de texte s'étire dessus et tient donc exactement dans son cadre.
+              La largeur est plafonnée pour que l'ensemble tienne en hauteur dans l'écran. */}
+          <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-6 px-5 sm:px-8 lg:grid lg:max-w-[min(1400px,calc((100svh-8rem)*3))] lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-0 xl:px-0">
             <ProjectInfo projects={projects} activeIndex={activeIndex} />
 
-            <div className="order-first h-[35svh] overflow-hidden rounded-2xl lg:order-none lg:h-full">
+            <div className="order-first h-[35svh] overflow-hidden lg:order-none lg:aspect-[1956/995] lg:h-auto">
               <div
                 className="flex h-full flex-col gap-6 transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none"
                 style={{ transform: `translateY(calc(${-activeIndex} * (100% + 1.5rem)))` }}
