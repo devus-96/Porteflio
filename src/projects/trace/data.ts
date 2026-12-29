@@ -18,9 +18,9 @@ export const trace: Project = {
   tagline: 'Centraliser les journaux d’un parc informatique pour repérer les erreurs et les menaces.',
   type: 'academique',
   status: 'Projet académique',
-  badge: 'Projet de soutenance, réalisé en binôme',
+  badge: 'Contribution à un projet de soutenance',
   featured: false,
-  role: 'Développeur frontend',
+  role: 'Développeur frontend, en renfort de l’équipe',
   stack: ['JavaScript', 'Node.js', 'WebSocket'],
   year: '2025',
   cover,
@@ -44,7 +44,7 @@ export const trace: Project = {
       blocks: [
         {
           type: 'text',
-          body: 'Projet de soutenance d’un aîné de promotion, auquel j’ai participé en binôme comme développeur frontend.',
+          body: 'TRACE n’était pas ma soutenance, mais celle d’un aîné de promotion. J’ai rejoint l’équipe qui réalisait le projet en tant que développeur frontend.',
         },
       ],
     },
@@ -164,10 +164,10 @@ export const trace: Project = {
       blocks: [
         {
           type: 'text',
-          title: 'Ce que j’ai réalisé',
+          title: 'Ce que j’ai réalisé pour l’équipe',
           body: 'Les pages du prototype fonctionnel, qui récupéraient les informations du serveur Node.js et les affichaient.',
         },
-        { type: 'text', title: 'Mon binôme', body: 'La partie serveur.' },
+        { type: 'text', title: 'Ce que l’équipe a réalisé', body: 'La partie serveur.' },
         { type: 'text', title: 'La difficulté', body: 'L’affichage en temps réel, résolu avec WebSocket.' },
       ],
     },
