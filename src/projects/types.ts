@@ -108,6 +108,8 @@ export type Block =
   | { type: 'stats'; items: { value: string; label: string }[]; note?: string }
   | { type: 'features'; title?: string; items: { title: string; text?: string }[] }
   | { type: 'media'; shots: Shot[] }
+  /** Deux ou trois écrans de téléphone côte à côte (défilement horizontal sur mobile). */
+  | { type: 'screens'; shots: Shot[] }
   /** Schéma montré en entier ; largeurs d'affichage en pixels. */
   | {
       type: 'diagram';
@@ -172,6 +174,8 @@ export interface Project {
   linkCard?: ProjectLinkCard;
   /** Badge au-dessus du titre (ex. « Projet académique, niveau 1 »). */
   badge?: string;
+  /** Photo de l'équipe, affichée dans l'en-tête. */
+  team?: { src: string; alt: string; caption: string; width: number; height: number };
   /** Liens en boutons sous l'en-tête, quand il y en a plusieurs (ex. un dépôt par version). */
   buttons?: { label: string; href: string }[];
 

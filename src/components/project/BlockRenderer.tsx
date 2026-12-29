@@ -6,6 +6,7 @@ import FeatureGrid from './blocks/FeatureGrid';
 import ListBlock from './blocks/ListBlock';
 import MediaBlock from './blocks/MediaBlock';
 import ProgressBlock from './blocks/ProgressBlock';
+import ScreensBlock from './blocks/ScreensBlock';
 import StackBlock from './blocks/StackBlock';
 import StatGrid from './blocks/StatGrid';
 import TextBlock from './blocks/TextBlock';
@@ -23,6 +24,8 @@ const BlockRenderer: React.FC<{ block: Block }> = ({ block }) => {
       return <FeatureGrid block={block} />;
     case 'media':
       return <MediaBlock block={block} />;
+    case 'screens':
+      return <ScreensBlock block={block} />;
     case 'diagram':
       return <DiagramBlock block={block} />;
     case 'progress':
