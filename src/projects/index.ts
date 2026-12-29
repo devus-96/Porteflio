@@ -1,9 +1,9 @@
 import { aquacam } from './aquacam/data';
 import { cana } from './cana/data';
 import { lafina } from './lafina/data';
-import { projetAcademique } from './projet-academique/data';
 import { prototypeFigma } from './prototype-figma/data';
 import { symphoniSocial } from './symphoni-social/data';
+import { todoapps } from './todoapps/data';
 import type { Project, ProjectType } from './types';
 
 export * from './types';
@@ -13,7 +13,7 @@ export * from './types';
 /* et une ligne ici. Modèle de page en blocs : ./cana/data.tsx         */
 /* ------------------------------------------------------------------ */
 
-const PROJECTS_DATA: Project[] = [cana, symphoniSocial, aquacam, lafina, projetAcademique, prototypeFigma]
+const PROJECTS_DATA: Project[] = [cana, symphoniSocial, aquacam, lafina, todoapps, prototypeFigma]
   .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'fr'));
 
 /* ------------------------------------------------------------------ */

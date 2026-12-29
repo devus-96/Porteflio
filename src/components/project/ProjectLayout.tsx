@@ -18,13 +18,15 @@ const ProjectLayout: React.FC<{ project: Project; sections: Section[] }> = ({ pr
 
       <main className="min-w-0 pt-8 lg:pt-0">
         <ProjectHeader project={project} />
-        {project.media && (
+        {project.media ? (
           <div className="my-12 md:my-16">
             <HeroMedia media={project.media} title={project.title} />
             {project.media.caption && (
               <p className="mt-3 text-sm leading-relaxed text-[var(--project-body)]">{project.media.caption}</p>
             )}
           </div>
+        ) : (
+          <div className="h-12 md:h-16" />
         )}
         {sections.map((section) => (
           <ProjectSection key={section.id} section={section} />

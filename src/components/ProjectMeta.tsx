@@ -19,15 +19,16 @@ const STATUS_STYLES: Record<ProjectStatus, string> = {
   'En cours de développement': 'border-orange-400/30 bg-orange-950/80 text-orange-300',
 };
 
-export const StatusBadge: React.FC<{ status: ProjectStatus; className?: string }> = ({
+export const StatusBadge: React.FC<{ status: ProjectStatus; label?: string; className?: string }> = ({
   status,
+  label = status,
   className = '',
 }) => (
   <span
     className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur ${STATUS_STYLES[status]} ${className}`}
   >
     <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
-    {status}
+    {label}
   </span>
 );
 

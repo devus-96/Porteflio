@@ -170,6 +170,10 @@ export interface Project {
   intro?: string;
   period?: string;
   linkCard?: ProjectLinkCard;
+  /** Badge au-dessus du titre (ex. « Projet académique, niveau 1 »). */
+  badge?: string;
+  /** Liens en boutons sous l'en-tête, quand il y en a plusieurs (ex. un dépôt par version). */
+  buttons?: { label: string; href: string }[];
 
   /** Ancien gabarit (ClassicProjectLayout), pour les projets sans `sections`. */
   context?: ProjectContext;
