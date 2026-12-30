@@ -32,16 +32,12 @@ const ProjectPage: React.FC = () => {
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
 
-  // Titre d'onglet et langue du document (le reste du site est en anglais)
+  // Titre d'onglet
   useEffect(() => {
-    const root = document.documentElement;
     const previousTitle = document.title;
-    const previousLang = root.lang;
     document.title = project ? `${project.title} · Projets` : 'Projet introuvable';
-    root.lang = 'fr';
     return () => {
       document.title = previousTitle;
-      root.lang = previousLang;
     };
   }, [project]);
 

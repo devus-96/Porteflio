@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { getNextProject, projectPath, type Project } from '../../projects';
-import { CONTACT_HREF } from '../Footer';
+import { CONTACT_HREF } from '../../site';
 import { ArrowIcon, FOCUS_RING, PrivateCodeNote } from '../ProjectMeta';
 import { BODY, HEADING, LABEL } from './styles';
 

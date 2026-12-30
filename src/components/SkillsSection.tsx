@@ -1,63 +1,56 @@
 import React from 'react';
 
-// Données basées sur tes skills réels, adaptées au design de l'image
+// Chaque domaine et chaque étiquette correspond à un projet du site ou au CV ; images : captures des projets
 const SKILLS_DATA = [
   {
     id: "01",
-    title: "Frontend Engineering",
-    subtitle: "Building robust, responsive and interactive user interfaces.",
-    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop",
-    tags: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Vite"]
+    title: "Interfaces web",
+    subtitle: "Des interfaces claires et adaptées à tous les écrans, du site vitrine au tableau de bord.",
+    image: "/projects/cana/visitor-evenements.webp",
+    tags: ["React", "Next.js", "Preact", "TypeScript", "Tailwind CSS"]
   },
   {
     id: "02",
-    title: "Backend & API",
-    subtitle: "Architecting secure data flows and scalable server logic.",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
-    tags: ["Laravel", "Node.js", "Sanctum", "JWT", "Python"]
+    title: "Serveur et API",
+    subtitle: "La logique métier, les comptes et les échanges de données entre les applications.",
+    image: "/projects/aquacam/schema-moderation.webp",
+    tags: ["Laravel", "PHP", "Inertia.js", "Node.js", "Express"]
   },
   {
     id: "03",
-    title: "UI Engineering",
-    subtitle: "Deep diving into browser APIs and custom implementations.",
-    image: "https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?q=80&w=800&auto=format&fit=crop",
-    tags: ["Web Components", "Shadow DOM", "SVG Animations", "Client Router"]
+    title: "Paiement et réservation",
+    subtitle: "Réservations, boutique et dons réglés par Mobile Money, avec suivi de chaque paiement.",
+    image: "/projects/cana/visitor-reservation.webp",
+    tags: ["MTN MoMo", "Orange Money", "Billets PDF", "Gestion du stock"]
   },
   {
     id: "04",
-    title: "DevOps & Deployment",
-    subtitle: "From localhost to production, smoothly and reliably.",
-    image: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=800&auto=format&fit=crop",
-    tags: ["CI/CD", "GitHub Actions", "Nginx", "VPS", "SSL"]
+    title: "Outils d’administration",
+    subtitle: "Des tableaux de bord pour gérer les utilisateurs, les contenus et l’activité.",
+    image: "/projects/aquacam/admin-tableau-de-bord.webp",
+    tags: ["Rôles et permissions", "Modération", "Statistiques", "Exports CSV"]
   },
   {
     id: "05",
-    title: "Product & Documentation",
-    subtitle: "Bridging the gap between technical and non-technical stakeholders.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop",
-    tags: ["MVP Scoping", "Specs", "Client Deliverables"]
+    title: "Données et temps réel",
+    subtitle: "Des données fiables, et des informations affichées dès leur arrivée.",
+    image: "/projects/trace/log-explore.webp",
+    tags: ["MySQL", "MariaDB", "Transactions SQL", "Server-Sent Events"]
   },
   {
     id: "06",
-    title: "Performance & Quality",
-    subtitle: "Optimizing for speed, accessibility, and reliability.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
-    tags: ["Lighthouse Audits", "Race Conditions", "Data Migration"]
+    title: "Déploiement et maintenance",
+    subtitle: "La publication des applications, leur suivi et leurs corrections.",
+    image: "/projects/cana/admin-commandes.webp",
+    tags: ["Docker", "Nginx", "GitHub Actions", "Linux", "Git"]
   },
   {
     id: "07",
-    title: "CS Fundamentals",
-    subtitle: "Strong theoretical background for complex problem solving.",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop",
-    tags: ["Algorithms", "Formal Languages", "Automata"]
+    title: "Conception et travail en équipe",
+    subtitle: "Du besoin du client au modèle de données, avec les designers et les autres développeurs.",
+    image: "/projects/kawaari/equipe.webp",
+    tags: ["UML", "Merise", "Agile", "Figma", "Relation client"]
   },
-  {
-    id: "08",
-    title: "Currently Learning",
-    subtitle: "Always expanding the toolkit.",
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
-    tags: ["Kotlin", "Networks (TCP)", "Concurrency", "Distributed Systems"]
-  }
 ];
 
 // Courbe « ease-out expo » : démarre vite et finit très doucement.
@@ -71,7 +64,7 @@ const SkillsSection: React.FC = () => {
       {/* Titre de la section */}
       <div className="mx-auto mb-8 w-full max-w-[1400px] px-6">
         <h2 className="sm:text-7xl lg:text-8xl text-5xl font-extrabold text-[#c8c8c8] uppercase tracking-wider">
-          HOW WE CAN HELP
+          Ce que je fais
         </h2>
       </div>
 
@@ -112,7 +105,7 @@ const SkillsSection: React.FC = () => {
               <div
                 className={`
                   w-full md:ml-8 md:w-[216px] lg:w-[280px]
-                  aspect-square md:aspect-auto md:h-28 md:group-hover:h-48
+                  aspect-video md:aspect-auto md:h-28 md:group-hover:h-48
                   rounded-xl overflow-hidden
                   md:origin-left md:scale-75 md:group-hover:scale-100
                   md:opacity-0 md:group-hover:opacity-100
@@ -121,9 +114,10 @@ const SkillsSection: React.FC = () => {
               >
                 <img
                   src={skill.image}
-                  alt={skill.title}
+                  alt=""
+                  loading="lazy"
                   className={`
-                    w-full h-full object-cover
+                    w-full h-full object-cover object-top
                     md:scale-125 md:group-hover:scale-100
                     transition-transform duration-[1400ms] ${EASE}
                   `}

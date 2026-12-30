@@ -133,6 +133,8 @@ const Lightbox: React.FC<LightboxProps> = ({ items, index, onClose, onNavigate, 
                 alt={shot.alt}
                 width={shot.width}
                 height={shot.height}
+                // Jamais plus large que le fichier : un écran de téléphone resterait flou
+                style={{ maxWidth: shot.width }}
                 className="h-auto w-full rounded-xl"
               />
             </div>

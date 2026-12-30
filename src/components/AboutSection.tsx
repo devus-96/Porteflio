@@ -1,14 +1,15 @@
 import React from 'react';
-import avatar from '../assets/page/avatar.svg';
+import { Link } from 'react-router';
+import avatar from '../assets/page/avatar.webp';
 
 const AboutSection: React.FC = () => {
   return (
-    <section className="w-full max-w-7xl mx-auto px-6 py-24">
+    <section id="about" className="w-full max-w-7xl mx-auto px-6 py-24">
       
       {/* Titre de la section */}
       <div className="mb-16">
         <h2 className="text-3xl font-bold text-[var(--text-primary)] uppercase tracking-wider">
-          About
+          À propos
         </h2>
       </div>
 
@@ -17,20 +18,21 @@ const AboutSection: React.FC = () => {
         {/* Colonne de gauche : Texte */}
         <div className="flex flex-col">
           <h3 className="text-2xl md:text-3xl text-[var(--text-primary)] leading-snug mb-6">
-            Building robust applications and seamless digital experiences from concept to deployment.
+            De l’idée à la mise en ligne, des applications solides et simples à utiliser.
           </h3>
           
           <p className="text-sm md:text-base text-[var(--text-muted)] leading-relaxed mb-10 font-mono">
-            Lorem, ipsum dolor sit amet consectLorem, ipsum dolor sit amet consectetur adipisicing elit. 
-            Magni quaerat provident possimus dignissimos tempora corporis, voluptas natus nemo assumenda 
-            doloribus distinctio architecto temporibus voluptates id, repellendus maxime quibusdam earum rem. 
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+            Je suis développeur full stack au Cameroun et étudiant en dernière année de Master 2 en génie
+            logiciel à l’ENSPD. J’interviens sur l’ensemble d’un projet : les échanges avec le client,
+            l’interface, le serveur, la mise en ligne et la maintenance. Mes projets m’ont appris à choisir
+            une architecture adaptée au besoin : assez simple pour être maintenue facilement, assez rigoureuse
+            pour gérer des paiements et des réservations.
           </p>
 
-          {/* Bouton "About me" */}
+          {/* Bouton vers les projets */}
           <div>
-            <a 
-              href="#about"
+            <Link
+              to="/projets"
               className="inline-flex items-center pl-2 pr-6 py-2 rounded-full bg-[var(--btn-light)] hover:bg-[var(--btn-light-hover)] transition-colors group"
             >
               <div className="w-10 h-10 rounded-full bg-[var(--accent-red)] flex items-center justify-center mr-4 transition-transform group-hover:scale-105">
@@ -39,8 +41,8 @@ const AboutSection: React.FC = () => {
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </div>
-              <span className="text-[var(--accent-red)] font-bold text-sm">About me</span>
-            </a>
+              <span className="text-[var(--accent-red)] font-bold text-sm">Voir tous mes projets</span>
+            </Link>
           </div>
         </div>
 
@@ -50,7 +52,7 @@ const AboutSection: React.FC = () => {
             {/* Image d'illustration remplaçant le dessin original */}
             <img 
               src={avatar}
-              alt="Developer working on a laptop"
+              alt="Portrait illustré d’Emmanuel Ndjom"
               className="w-full max-w-md h-auto object-cover"
               style={{ filter: 'contrast(1.1) sepia(0.2) hue-rotate(180deg)' }} // Filtre pour coller à l'ambiance
             />

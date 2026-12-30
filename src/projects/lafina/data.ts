@@ -2,6 +2,8 @@ import type { Project } from '../types';
 import cover from '../../assets/projet/lafina.png';
 import frame from '../../assets/projet/frame/lafina.webp';
 import VoucherFlow from './VoucherFlow';
+// Importée (et non dans public/) : l'image n'est publiée que si le projet l'est
+import maquette from './maquette-dashboard.webp';
 
 /*
  * Projet NON LIVRÉ : n'annoncer comme fait que ce qui fonctionne.
@@ -9,8 +11,6 @@ import VoucherFlow from './VoucherFlow';
  * Ne pas publier : documentation, modèle de données, règles de sécurité, contrats d'API, cahier des charges.
  * Les points encore ouverts sont signalés par « TODO » et ne sont pas affichés.
  */
-
-const ASSETS = '/projects/lafina';
 
 export const lafina: Project = {
   slug: 'lafina',
@@ -34,7 +34,7 @@ export const lafina: Project = {
     // TODO : remplacer par une vraie capture du dashboard, avec des données fictives.
     // Source : src/assets/lafina/Desktop - 4.png, recadrée au-dessus de l'activité récente.
     poster: {
-      src: `${ASSETS}/maquette-dashboard.webp`,
+      src: maquette,
       alt: 'Maquette du dashboard : membres et portefeuilles actifs, ABBIA en circulation, transactions par jour, courbe du volume des transactions et répartition par région. Données fictives.',
       width: 1440,
       height: 624,

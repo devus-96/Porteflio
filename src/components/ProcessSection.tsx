@@ -3,24 +3,24 @@ import ProcessCard from './ProcessCard';
 
 const PROCESS_STEPS = [
   {
-    step: "STEP 1.",
-    title: "Discovery Phase",
-    description: "We start by digging deep, understanding your goals, audience, and challenges. This is where insights surface and opportunities take shape."
+    step: "Étape 1.",
+    title: "Comprendre",
+    description: "J’échange avec vous pour saisir votre organisation, vos utilisateurs et vos besoins."
   },
   {
-    step: "STEP 2.",
-    title: "Design & Strategy",
-    description: "Translating insights into a robust plan. We map out user journeys, wireframe key interactions, and establish the visual direction."
+    step: "Étape 2.",
+    title: "Concevoir",
+    description: "Je définis les parcours, le modèle de données et une architecture adaptée au projet."
   },
   {
-    step: "STEP 3.",
-    title: "Development",
-    description: "Bringing the designs to life with clean, scalable code. I focus on performance, accessibility, and seamless user experiences."
+    step: "Étape 3.",
+    title: "Développer",
+    description: "Je construis l’interface et le serveur, avec des points réguliers sur l’avancement."
   },
   {
-    step: "STEP 4.",
-    title: "Launch & Iterate",
-    description: "Deploying the final product. Post-launch, we monitor performance, gather user feedback, and refine the application for continuous growth."
+    step: "Étape 4.",
+    title: "Mettre en ligne et suivre",
+    description: "Je déploie l’application, je corrige ce qui doit l’être et j’assure la maintenance."
   }
 ];
 
@@ -31,7 +31,7 @@ const ProcessSection: React.FC = () => {
       {/* Titre de la section */}
       <div className="mb-8">
         <h2 className="sm:text-7xl lg:text-8xl text-5xl font-extrabold font-bold text-[#c8c8c8] uppercase tracking-wider">
-          How I Work
+          Ma méthode
         </h2>
       </div>
 

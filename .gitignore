@@ -13,6 +13,8 @@ dist-ssr
 *.local
 src/assets/cana
 src/assets/todo
+src/assets/kawaari
+src/assets/trace
 src/assets/lafina
 src/assets/profip
 src/assets/symphoni

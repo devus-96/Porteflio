@@ -1,7 +1,6 @@
 import React from 'react';
 import LocalGreeting from './LocalGreeting';
-import ProjectShowcase from './ProjectShowcase';
-
+import { CV_URL } from '../site';
 
 const Hero: React.FC = () => {
   return (
@@ -15,19 +14,18 @@ const Hero: React.FC = () => {
           <div className="w-full lg:flex-1 min-w-0">
             <LocalGreeting />
             <h1 className="text-3xl md:text-4xl xl:text-5xl font-bold tracking-tight leading-[1.1] mb-8">
-              <span className="text-border">Hi, I'm Marc</span><br />
-              <span className="text-[var(--text-muted)]"> I design and develop mobile<br />
-              and web applications for<br /></span>
-              <span className="text-[var(--text-muted)]">startups and companies.</span>
+              <span className="text-border">Bonjour, je suis Emmanuel Ndjom</span><br />
+              <span className="text-[var(--text-muted)]">Je conçois et développe des applications web </span>
+              <span className="text-[var(--text-muted)]">pour les entreprises et les organisations.</span>
             </h1>
 
             <p className="text-[var(--text-muted)] text-sm md:text-base leading-relaxed max-w-2xl mb-12">
-              I'm Marc, a full-stack developer based in Cameroon. I build web platforms for organizations: an administration tool for an aquaculture sector, a reservation system for a missionary community, and e-learning tools for vocational training. I work through Symphoni Social and I'm available for remote projects.
+              Développeur full stack basé au Cameroun, je construis des plateformes de l’interface au serveur : réservations et paiements Mobile Money pour une communauté missionnaire, outil d’administration pour la filière aquacole. Je travaille avec Symphoni Social et je suis disponible pour des projets à distance.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
               <a 
-                href="#" 
+                href="#projets"
                 className="group flex items-center justify-between px-6 py-3 rounded-full bg-[var(--accent-red)] hover:bg-[var(--accent-red-hover)] transition-colors w-full sm:w-auto min-w-[220px]"
               >
                 <div className="w-8 h-8 rounded-full bg-[var(--text-primary)] flex items-center justify-center flex-shrink-0 mr-4">
@@ -36,11 +34,12 @@ const Hero: React.FC = () => {
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </div>
-                <span className="text-[var(--text-primary)] text-sm font-bold">See Case Studies</span>
+                <span className="text-[var(--text-primary)] text-sm font-bold">Voir mes projets</span>
               </a>
 
               <a 
-                href="#" 
+                href={CV_URL}
+                download
                 className="group flex items-center justify-between px-6 py-3 rounded-full bg-[var(--btn-light)] hover:bg-[var(--btn-light-hover)] transition-colors w-full sm:w-auto min-w-[220px]"
               >
                 <div className="w-8 h-8 rounded-full bg-[var(--accent-red)] flex items-center justify-center flex-shrink-0 mr-4">
@@ -49,7 +48,7 @@ const Hero: React.FC = () => {
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </div>
-                <span className="text-[var(--accent-red)] text-sm font-bold">Download my CV</span>
+                <span className="text-[var(--accent-red)] text-sm font-bold">Télécharger mon CV</span>
               </a>
             </div>
           </div>
