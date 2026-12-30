@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -36,6 +36,14 @@ const COUNTS: Record<ProjectType | 'tous', number> = {
 };
 
 const ProjectsPage: React.FC = () => {
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = 'Projets · Emmanuel Ndjom, développeur full stack';
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
+
   // Les filtres vivent dans l'URL (?type=entreprise&tech=React,Node.js) : un lien filtré se partage
   const [searchParams, setSearchParams] = useSearchParams();
   const typeParam = searchParams.get('type');

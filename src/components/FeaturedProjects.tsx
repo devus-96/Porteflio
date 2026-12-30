@@ -6,7 +6,7 @@ import { ArrowIcon, FOCUS_RING } from './ProjectMeta';
 
 /**
  * Section « Projets phares » de la page d'accueil : projets d'entreprise `featured` (4 max),
- * présentés avec le défilement collant de ProjectSection, puis un lien vers tous les projets.
+ * présentés par ProjectSection, puis un lien vers tous les projets.
  */
 const FeaturedProjects: React.FC = () => {
   if (FEATURED_PROJECTS.length === 0) return null;

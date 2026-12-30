@@ -1,61 +1,63 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import avatar from '../assets/page/avatar.svg';
+import avatar from '../assets/page/avatar.webp';
+import { CONTACT_HREF, GITHUB_URL } from '../site';
 
 export interface NavbarLabels {
   home: string;
   projects: string;
   about: string;
-  workshop: string;
   homeLink: string;
   avatar: string;
   github: string;
   openToWork: string;
   getInTouch: string;
   menu: string;
+  openMenu: string;
+  closeMenu: string;
 }
 
-const DEFAULT_LABELS: NavbarLabels = {
-  home: 'Homepage',
-  projects: 'Projects',
-  about: 'About',
-  workshop: 'Workshop',
-  homeLink: 'Accueil',
-  avatar: 'Avatar',
-  github: 'GitHub',
-  openToWork: 'Open to work',
-  getInTouch: 'GET IN TOUCH',
-  menu: 'Navigation principale',
-};
-
-/** Libellés français (page de détail de projet). */
 export const NAVBAR_LABELS_FR: NavbarLabels = {
   home: 'Accueil',
   projects: 'Projets',
   about: 'À propos',
-  workshop: 'Atelier',
   homeLink: 'Accueil',
   avatar: 'Photo de profil',
-  github: 'GitHub',
+  github: 'GitHub (nouvel onglet)',
   openToWork: 'Disponible',
   getInTouch: 'ME CONTACTER',
   menu: 'Navigation principale',
+  openMenu: 'Ouvrir le menu',
+  closeMenu: 'Fermer le menu',
 };
 
 const Navbar: React.FC<{ labels?: Partial<NavbarLabels> }> = ({ labels }) => {
-  const l = { ...DEFAULT_LABELS, ...labels };
+  const l = { ...NAVBAR_LABELS_FR, ...labels };
   const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Échap ferme le menu mobile et rend le focus au bouton
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   // `match` : préfixe d'URL qui rend le lien actif (absent pour les ancres)
   const NAV_LINKS: { label: string; to: string; match?: (path: string) => boolean }[] = [
     { label: l.home, to: '/', match: (path) => path === '/' },
     { label: l.projects, to: '/projets', match: (path) => path.startsWith('/projets') },
     { label: l.about, to: '/#about' },
-    { label: l.workshop, to: '/#workshop' },
   ];
 
   return (
-    <nav aria-label={l.menu} className="w-full flex items-center justify-between px-12 py-6 max-w-7xl mx-auto">
+    <nav aria-label={l.menu} className="relative z-50 w-full flex items-center justify-between px-6 md:px-12 py-6 max-w-7xl mx-auto">
       {/* Avatar */}
       <Link to="/" className="flex-shrink-0" aria-label={l.homeLink}>
         <img 
@@ -86,7 +88,9 @@ const Navbar: React.FC<{ labels?: Partial<NavbarLabels> }> = ({ labels }) => {
       <div className="flex items-center space-x-4">
         {/* Icône GitHub */}
         <a 
-          href="#" 
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noreferrer"
           className="w-10 h-10 flex items-center justify-center rounded-full border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
           aria-label={l.github}
         >
@@ -103,12 +107,54 @@ const Navbar: React.FC<{ labels?: Partial<NavbarLabels> }> = ({ labels }) => {
 
         {/* Bouton Get in touch */}
         <a 
-          href="#" 
+          href={CONTACT_HREF}
           className="hidden lg:flex items-center justify-center px-6 py-2 rounded-full border border-[var(--border-color)] text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-all"
         >
           {l.getInTouch}
         </a>
+
+        {/* Bouton du menu mobile */}
+        <button
+          ref={menuButtonRef}
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="menu-mobile"
+          aria-label={menuOpen ? l.closeMenu : l.openMenu}
+          className="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-[var(--border-color)] text-[var(--text-primary)]"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round">
+            {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
       </div>
+
+      {/* Menu mobile */}
+      {menuOpen && (
+        <div
+          id="menu-mobile"
+          className="md:hidden absolute inset-x-6 top-full flex flex-col rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-2 shadow-2xl"
+        >
+          {NAV_LINKS.map(({ label, to, match }) => (
+            <Link
+              key={label}
+              to={to}
+              onClick={() => setMenuOpen(false)}
+              aria-current={match?.(pathname) ? 'page' : undefined}
+              className="rounded-xl px-4 py-3 text-base text-[var(--text-secondary)] hover:bg-[var(--bg-primary)] aria-[current=page]:font-bold aria-[current=page]:text-[var(--text-primary)]"
+            >
+              {label}
+            </Link>
+          ))}
+          <a
+            href={CONTACT_HREF}
+            onClick={() => setMenuOpen(false)}
+            className="mt-2 rounded-xl bg-[var(--accent-red)] px-4 py-3 text-center text-sm font-bold text-[var(--text-primary)]"
+          >
+            {l.getInTouch}
+          </a>
+        </div>
+      )}
     </nav>
   );
 };

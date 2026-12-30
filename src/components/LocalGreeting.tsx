@@ -2,11 +2,11 @@ import React, { useEffect, useState } from 'react';
 
 const TIME_ZONE = 'Africa/Douala';
 
-const timeFormatter = new Intl.DateTimeFormat('en-US', {
+const timeFormatter = new Intl.DateTimeFormat('fr-FR', {
   timeZone: TIME_ZONE,
-  hour: 'numeric',
+  hour: '2-digit',
   minute: '2-digit',
-  hourCycle: 'h12',
+  hourCycle: 'h23',
 });
 
 const hourFormatter = new Intl.DateTimeFormat('en-US', {
@@ -16,9 +16,9 @@ const hourFormatter = new Intl.DateTimeFormat('en-US', {
 });
 
 const getGreeting = (hour: number) => {
-  if (hour >= 5 && hour < 12) return 'Good morning';
-  if (hour >= 12 && hour < 18) return 'Good afternoon';
-  return 'Good evening';
+  if (hour >= 5 && hour < 12) return 'Bonne matinée';
+  if (hour >= 12 && hour < 18) return 'Bon après-midi';
+  return 'Bonne soirée';
 };
 
 /** Salutation et heure actuelle au Cameroun, quel que soit le fuseau du visiteur. */
@@ -58,7 +58,7 @@ const LocalGreeting: React.FC = () => {
       </svg>
       <span className="font-medium text-[var(--text-primary)] bg-[var(--accent-red)]/40">{getGreeting(hour)}</span>
       <span className="text-red-600" aria-hidden="true">·</span>
-      <time className="tabular-nums text-[var(--text-muted)]" title="Local time in Cameroon">
+      <time className="tabular-nums text-[var(--text-muted)]" title="Heure locale au Cameroun">
         {timeFormatter.format(now)}
       </time>
     </p>

@@ -41,7 +41,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   scrollbar-width: none;
 }
 
@@ -53,7 +52,6 @@ html::-webkit-scrollbar {
 .page-section {
   min-height: 800px;
   height: auto;
-  scroll-snap-align: start;
   scroll-margin-top: 0;
 }
 

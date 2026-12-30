@@ -1,8 +1,6 @@
 import { aquacam } from './aquacam/data';
 import { cana } from './cana/data';
 import { kawaari } from './kawaari/data';
-import { lafina } from './lafina/data';
-import { prototypeFigma } from './prototype-figma/data';
 import { symphoniSocial } from './symphoni-social/data';
 import { todoapps } from './todoapps/data';
 import { trace } from './trace/data';
@@ -15,7 +13,12 @@ export * from './types';
 /* et une ligne ici. Modèle de page en blocs : ./cana/data.tsx         */
 /* ------------------------------------------------------------------ */
 
-const PROJECTS_DATA: Project[] = [cana, symphoniSocial, aquacam, lafina, todoapps, trace, kawaari, prototypeFigma]
+/*
+ * Hors ligne (non importés, donc absents du build) :
+ * - lafina : en attente de l'accord du client et de l'équipe ;
+ * - prototype-figma : modèle vide, à remplir.
+ */
+const PROJECTS_DATA: Project[] = [cana, symphoniSocial, aquacam, todoapps, trace, kawaari]
   .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'fr'));
 
 /* ------------------------------------------------------------------ */

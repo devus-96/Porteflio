@@ -9,7 +9,7 @@ import SkillsSection from '../components/SkillsSection';
 
 const HomePage = () => (
   <div className="flex flex-col max-w-7xl mx-auto min-h-screen">
-    <InteractiveGrid className="h-[800px] bg-[#111111]">
+    <InteractiveGrid className="min-h-[800px] bg-[#111111]">
       <Navbar />
       <Hero />
     </InteractiveGrid>
@@ -21,8 +21,8 @@ const HomePage = () => (
       >
         <div className="w-full max-w-7xl mx-auto">
           <p className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#c8c8c8] leading-[1.05]">
-            I combine years of expertise in web design and mobile and web development
-            to transform your ideas into user experiences.
+            Je réunis le développement de l’interface, du serveur et la mise en ligne
+            pour transformer vos idées en applications utiles.
           </p>
         </div>
       </section>
