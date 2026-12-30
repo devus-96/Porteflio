@@ -4,7 +4,7 @@ import StepFlow from '../../components/project/StepFlow';
 const STEPS = [
   { title: 'Nouvel événement' },
   { title: 'Serveur Node.js' },
-  { title: 'WebSocket' },
+  { title: 'Server-Sent Events' },
   { title: 'Nouvelle ligne dans le tableau' },
 ];
 

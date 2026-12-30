@@ -4,12 +4,14 @@ import LogFlow from './LogFlow';
 import RealtimeFlow from './RealtimeFlow';
 
 /*
- * Écrans tirés de src/assets/trace/, convertis en WebP dans public/projects/trace/.
- * TODO : confirmer que « Repérer les menaces » était fonctionnel dans le prototype, sinon retirer le bloc.
+ * Captures de l'application tirées de src/assets/trace/new/, recadrées et converties en WebP dans public/projects/trace/.
+ * Tableau de bord : seuls les graphiques CPU et mémoire viennent du serveur, le reste est factice dans le dépôt.
+ * Dans le dépôt, la page des alertes utilise des données d'exemple : ne pas la présenter comme reliée au serveur.
  * TODO : bloc « Gérer les accès » à ajouter si l'écran des utilisateurs est retrouvé (absent des captures).
  */
 
 const ASSETS = '/projects/trace';
+const GITHUB = 'https://github.com/devus-96/TRACE';
 
 export const trace: Project = {
   slug: 'trace',
@@ -21,18 +23,20 @@ export const trace: Project = {
   badge: 'Contribution à un projet de soutenance',
   featured: false,
   role: 'Développeur frontend, en renfort de l’équipe',
-  stack: ['JavaScript', 'Node.js', 'WebSocket'],
+  // Stack du front, d'après le dépôt ; le serveur Node.js (équipe) n'y figure pas
+  stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Server-Sent Events'],
   year: '2025',
   cover,
-  links: {},
+  links: { github: GITHUB },
+  buttons: [{ label: 'Code sur GitHub', href: GITHUB }],
 
   /* 1. En-tête --------------------------------------------------------- */
   media: {
     poster: {
       src: `${ASSETS}/hero.webp`,
-      alt: 'Écran « Log Explore » de TRACE : filtres actifs par machine, niveau et source, chronologie des volumes sur 7 jours et tableau des journaux.',
-      width: 1440,
-      height: 900,
+      alt: 'Écran « Logs Explorer » de TRACE : nombre d’événements par minute, filtres par machine, source et niveau, et tableau des journaux.',
+      width: 1920,
+      height: 1200,
     },
   },
 
@@ -83,21 +87,21 @@ export const trace: Project = {
           shots: [
             {
               src: `${ASSETS}/log-explore.webp`,
-              alt: 'Écran « Log Explore » : filtres, chronologie des volumes sur 7 jours, bouton de pause du suivi en direct et tableau des journaux avec date, machine, processus et message.',
-              title: 'Log Explore',
-              caption: 'Les journaux filtrés, sous la chronologie des volumes.',
-              path: 'TRACE / Log Explore',
-              width: 1440,
-              height: 1024,
+              alt: 'Écran « Logs Explorer » : nombre d’événements par minute, bouton du suivi en direct, filtres et tableau des journaux avec date, machine, processus et message.',
+              title: 'Logs Explorer',
+              caption: 'Les derniers journaux, sous le nombre d’événements par minute.',
+              path: 'TRACE / Logs Explorer',
+              width: 1920,
+              height: 1200,
             },
             {
               src: `${ASSETS}/journal.webp`,
               alt: 'Panneau de détail d’un journal de niveau erreur : date, machine, source, utilisateur, processus, adresse IP et message.',
               title: 'Détail d’un journal',
               caption: 'La machine, la source, le processus et le message d’un événement.',
-              path: 'TRACE / Log Explore',
-              width: 1440,
-              height: 492,
+              path: 'TRACE / Logs Explorer',
+              width: 1920,
+              height: 561,
               focus: '100% 0%',
             },
           ],
@@ -105,38 +109,48 @@ export const trace: Project = {
         {
           type: 'text',
           title: 'Repérer les menaces',
-          body: 'Les alertes sont listées avec leur gravité, la machine concernée et la date. Le détail d’une alerte réunit sa description, une recommandation et le contexte de la détection.',
+          body: 'Les alertes sont listées avec leur gravité, la machine concernée et la date. Le détail d’une alerte réunit sa description, une recommandation et le contexte de la détection. Interface réalisée avec des données d’exemple.',
         },
         {
           type: 'media',
           shots: [
             {
               src: `${ASSETS}/menaces.webp`,
-              alt: 'Liste des alertes de sécurité : gravité (critique, élevée, moyenne), type, problème détecté, machine et date, avec filtres par type, période et machine.',
+              alt: 'Liste des alertes de sécurité : gravité (élevée, moyenne, faible), type, problème détecté, machine et date, avec filtres par type, période et machine.',
               title: 'Alertes',
-              caption: 'Chaque alerte avec sa gravité, ses risques et sa machine.',
+              caption: 'Chaque alerte avec sa gravité, son type et sa machine.',
               path: 'TRACE / Sécurité',
-              width: 1440,
-              height: 1024,
+              width: 1920,
+              height: 1200,
             },
             {
               src: `${ASSETS}/alerte.webp`,
-              alt: 'Détail d’une alerte critique sur une activité PowerShell suspecte : statut, description, recommandation, contexte de détection, machine, technique MITRE et alertes liées.',
+              alt: 'Détail d’une alerte de gravité élevée sur un envoi massif de données vers une adresse inconnue : statut, description, recommandation, contexte de détection, machine et utilisateur.',
               title: 'Détail d’une alerte',
-              caption: 'Description, recommandation, machine et alertes liées.',
+              caption: 'Description, recommandation, contexte et machine.',
               path: 'TRACE / Sécurité',
-              width: 1440,
-              height: 1024,
+              width: 1920,
+              height: 1200,
               focus: '100% 0%',
             },
+          ],
+        },
+        {
+          type: 'text',
+          title: 'Suivre l’état du parc',
+          body: 'Le tableau de bord réunit l’usage du processeur et de la mémoire sur les deux dernières heures, l’espace disque et les derniers signaux de sécurité. Les deux graphiques lisent les données du serveur ; les autres cartes affichent des données d’exemple.',
+        },
+        {
+          type: 'media',
+          shots: [
             {
-              src: `${ASSETS}/signaux.webp`,
-              alt: 'Écran des signaux : chronologie, filtres et liste des détections avec gravité, machine, problème et moteur à l’origine de la détection.',
-              title: 'Signaux',
-              caption: 'Les détections dans le temps, avec leur origine.',
-              path: 'TRACE / Sécurité',
-              width: 1440,
-              height: 1024,
+              src: `${ASSETS}/dashboard.webp`,
+              alt: 'Tableau de bord : courbes d’usage du processeur et de la mémoire sur deux heures, espace disque utilisé à 80 %, score de sécurité de 55 % et liste des signaux de sécurité.',
+              title: 'Tableau de bord',
+              caption: 'Processeur, mémoire, disque et signaux de sécurité.',
+              path: 'TRACE / Dashboard',
+              width: 1920,
+              height: 1200,
             },
           ],
         },
@@ -151,7 +165,7 @@ export const trace: Project = {
       blocks: [
         {
           type: 'text',
-          body: 'Les journaux arrivent en continu : l’interface devait les afficher sans recharger la page. J’ai utilisé WebSocket, qui garde une connexion ouverte entre le navigateur et le serveur, lequel envoie les nouveaux événements dès leur arrivée.',
+          body: 'Les journaux arrivent en continu : l’interface devait les afficher sans recharger la page. J’ai utilisé les Server-Sent Events : le navigateur garde une connexion ouverte, par laquelle le serveur envoie les nouveaux événements. Les données ne circulent que du serveur vers l’interface, ce qui suffit pour des journaux. L’interface se reconnecte seule après une coupure, et le flux peut être mis en pause.',
         },
         { type: 'custom', component: RealtimeFlow },
       ],
@@ -165,10 +179,10 @@ export const trace: Project = {
         {
           type: 'text',
           title: 'Ce que j’ai réalisé pour l’équipe',
-          body: 'Les pages du prototype fonctionnel, qui récupéraient les informations du serveur Node.js et les affichaient.',
+          body: 'Les pages du prototype. Celle des journaux récupérait les informations du serveur Node.js et les affichait en direct.',
         },
         { type: 'text', title: 'Ce que l’équipe a réalisé', body: 'La partie serveur.' },
-        { type: 'text', title: 'La difficulté', body: 'L’affichage en temps réel, résolu avec WebSocket.' },
+        { type: 'text', title: 'La difficulté', body: 'L’affichage en temps réel, résolu avec les Server-Sent Events.' },
       ],
     },
   ],

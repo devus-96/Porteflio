@@ -1,11 +1,11 @@
 import React from 'react';
 import StepFlow from '../../components/project/StepFlow';
 
-/* TODO : à vérifier avec le binôme. N'ajouter « Analyse » ou « Alerte » que si l'étape existait. */
+/* TODO : à vérifier avec l'équipe. N'ajouter « Analyse » ou « Alerte » que si l'étape existait. */
 const STEPS = [
   { title: 'Machines et applications' },
   { title: 'Serveur Node.js' },
-  { title: 'WebSocket' },
+  { title: 'Server-Sent Events' },
   { title: 'Interface' },
 ];
 
